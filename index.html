@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nail Picking Tracker</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+  th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+  th { background: #f0f0f0; }
+  input[type="text"] { width: 90%; padding: 5px; }
+  button { padding: 5px 10px; margin: 2px; cursor: pointer; }
+  .add-btn { font-size: 20px; padding: 10px 20px; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<h2>Nail Picking Tracker</h2>
+
+<table id="habitTable">
+  <thead>
+    <tr>
+      <th>Date & Time (GMT+2)</th>
+      <th>Nails Picked</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- Rows will be added dynamically -->
+  </tbody>
+</table>
+
+<button class="add-btn" onclick="addRow()">➕ Add Entry</button>
+
+<script>
+function getCurrentTimeGMT2() {
+  const date = new Date();
+  const utc = date.getTime() + (date.getTimezoneOffset() * 60000);
+  const gmt2 = new Date(utc + 2 * 3600000);
+  return gmt2.toISOString().slice(0, 16).replace('T', ' ');
+}
+
+function addRow() {
+  const tbody = document.querySelector("#habitTable tbody");
+  const row = document.createElement("tr");
+
+  // Date & Time
+  const dateCell = document.createElement("td");
+  dateCell.textContent = getCurrentTimeGMT2();
+  row.appendChild(dateCell);
+
+  // Nails Picked with increment/decrement buttons
+  const nailsCell = document.createElement("td");
+  const minusBtn = document.createElement("button");
+  minusBtn.textContent = "➖";
+  const plusBtn = document.createElement("button");
+  plusBtn.textContent = "➕";
+  const counter = document.createElement("span");
+  counter.textContent = "0";
+  counter.style.margin = "0 10px";
+
+  minusBtn.onclick = () => { counter.textContent = Math.max(0, parseInt(counter.textContent) - 1); };
+  plusBtn.onclick = () => { counter.textContent = parseInt(counter.textContent) + 1; };
+
+  nailsCell.appendChild(minusBtn);
+  nailsCell.appendChild(counter);
+  nailsCell.appendChild(plusBtn);
+  row.appendChild(nailsCell);
+
+  // Notes input
+  const notesCell = document.createElement("td");
+  const notesInput = document.createElement("input");
+  notesInput.type = "text";
+  notesInput.placeholder = "Write your notes...";
+  notesCell.appendChild(notesInput);
+  row.appendChild(notesCell);
+
+  tbody.appendChild(row);
+}
+
+// Initialize with 3 rows
+for(let i=0;i<3;i++){ addRow(); }
+</script>
+
+</body>
+</html>
